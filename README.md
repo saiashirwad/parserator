@@ -134,7 +134,7 @@ For a recursive grammar, `recursive(self => ...)` supplies a reference to the pa
 An operator parser returns a function describing how to combine its operands. `precedence` applies those functions, with levels listed from tightest to loosest:
 
 ```ts
-import { literal, precedence } from "parserator"
+import { literal, precedence, regex } from "parserator"
 
 const atom = regex(/\d+/).map(Number)
 const expression = precedence(atom, [
@@ -162,7 +162,7 @@ That matters for overlapping tokens: `choice(literal(">"), literal(">="))` accep
 Once a prefix identifies a branch, you can stop a misleading fallback with `commit()`:
 
 ```ts
-import { commit, literal } from "parserator"
+import { choice, commit, literal, parser, regex } from "parserator"
 
 const assignment = parser(function* () {
   const name = yield* regex(/[a-z]+/)
