@@ -21,12 +21,12 @@ export function formatError(
   const width = String(last).length
   for (let line = first; line <= last; line++) {
     const marker = line === pos.line ? ">" : " "
-    lines.push(
-      `${marker} ${String(line).padStart(width, " ")} | ${error.source.lineAt(line)}`
-    )
+    const text = error.source.lineAt(line)
+    lines.push(`${marker} ${String(line).padStart(width, " ")} | ${text}`)
     if (line === pos.line) {
       const column = Math.max(0, pos.column - 1)
-      lines.push(`  ${" ".repeat(width)} | ${" ".repeat(column)}^`)
+      const indent = text.slice(0, column).replace(/[^\t]/g, " ").padEnd(column)
+      lines.push(`  ${" ".repeat(width)} | ${indent}^`)
     }
   }
   lines.push(error.message)
