@@ -27,3 +27,18 @@ test("the pure formatter and ParseError.format share rendering options", () => {
     "\x1b[31minput:line 2, column 1\x1b[0m:\n> 2 | b\n    | ^\nExpected x, found b\nWhile parsing: expression"
   )
 })
+
+test("preserves tabs before a diagnostic caret", () => {
+  const error = new ParseError(
+    {
+      kind: "expected",
+      span: { start: 4, end: 5 },
+      expected: ["x"],
+      found: "b"
+    },
+    new SourceText(" \t ab")
+  )
+  expect(
+    formatError(error, { contextLines: 0 }).split("\n").slice(1, 3)
+  ).toEqual(["> 1 |  \t ab", "    |  \t  ^"])
+})
